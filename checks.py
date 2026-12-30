@@ -27,7 +27,7 @@ from exceptions import (
 )
 from offline_rates import FixtureRates
 from travel_service import TravelService
-from utils import format_money, format_rate, is_amount, parse_amount, plural
+from utils import format_money, format_rate, is_amount, parse_amount, plural, yes_no
 
 FIXTURE = PROJECT_DIR / "docs" / "rates_fixture.json"
 CHECKS: list[tuple[str, Callable[[], None]]] = []
@@ -149,6 +149,14 @@ def check_plural() -> None:
     assert plural(1, "запись", "записи", "записей") == "запись"
     assert plural(3, "запись", "записи", "записей") == "записи"
     assert plural(12, "запись", "записи", "записей") == "записей"
+
+
+@check("ответ «да» и «нет» распознаётся")
+def check_yes_no() -> None:
+    assert yes_no("Да") is True
+    assert yes_no("нет.") is False
+    assert yes_no("Москва") is None
+
 
 
 
@@ -487,6 +495,32 @@ def check_dialog_unknown() -> None:
     bot = WalletBot(service)
     assert "не знакома" in bot.handle_message(311, "/nonsense").text
     assert "не распознана" in bot.handle_callback(311, "unknown:data").text
+
+
+@check("слово «да» принимает курс без кнопки")
+def check_text_yes_rate() -> None:
+    service = fresh_service()
+    bot = WalletBot(service)
+    user = 320
+    bot.handle_message(user, "/newtrip")
+    bot.handle_message(user, "Россия")
+    bot.handle_message(user, "Китай")
+    reply = bot.handle_message(user, "да")
+    assert "Курс принят" in reply.text
+    created = bot.handle_message(user, "4000")
+    assert "создано" in created.text
+
+
+@check("слово «нет» отменяет расход без кнопки")
+def check_text_no_expense() -> None:
+    service = fresh_service()
+    bot = WalletBot(service)
+    user = 321
+    make_trip(service, user)
+    bot.handle_message(user, "50")
+    reply = bot.handle_message(user, "нет")
+    assert "баланс прежний" in reply.text
+
 
 
 @check("ключ уходит в параметрах запроса")

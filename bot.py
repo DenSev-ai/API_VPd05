@@ -67,6 +67,7 @@ def build_bot(token: str, wallet: WalletBot, activity: Activity | None = None) -
         user_id = int(message.from_user.id)
         if activity is not None:
             activity.touch()
+        LOGGER.info("текст от %s: %r", user_id, (message.text or "")[:40])
         try:
             reply = wallet.handle_message(user_id, message.text or "")
         except WalletError as error:
@@ -74,6 +75,7 @@ def build_bot(token: str, wallet: WalletBot, activity: Activity | None = None) -
             reply = Reply(f"Шаг не выполнен. Причина: {error}")
         LOGGER.info("сообщение от %s обработано, ответ %s знаков", user_id, len(reply.text))
         answer(int(message.chat.id), reply)
+
 
     @bot.callback_query_handler(func=lambda call: True)
     def on_callback(call: types.CallbackQuery) -> None:
@@ -159,10 +161,14 @@ def _short_poll(bot: telebot.TeleBot, activity: Activity, args: argparse.Namespa
         polls += 1
         if updates:
             offset = updates[-1].update_id + 1
-            LOGGER.info("получено обновлений %s", len(updates))
+            for update in updates:
+                kind = ("кнопка" if update.callback_query
+                        else "сообщение" if update.message else "другое")
+                LOGGER.info("обновление %s, тип %s", update.update_id, kind)
             bot.process_new_updates(updates)
         else:
             time.sleep(1)
+
         if time.monotonic() - last_beat >= 60:
             last_beat = time.monotonic()
             LOGGER.info("опрос активен, запросов %s, обрывов %s", polls, errors)

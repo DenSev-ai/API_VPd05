@@ -16,6 +16,7 @@ from travel_service import (
     STATE_HOME_COUNTRY,
     STATE_MANUAL_RATE,
     STATE_NEW_RATE,
+    STATE_RATE_CONFIRM,
     STATE_START_AMOUNT,
     TravelService,
 )
@@ -27,7 +28,9 @@ from utils import (
     plural,
     rate_line,
     short,
+    yes_no,
 )
+
 
 
 
@@ -109,10 +112,20 @@ class WalletBot:
             return self._start_amount(user_id, raw)
         if state == STATE_NEW_RATE:
             return self._new_rate(user_id, raw)
+        answer = yes_no(raw)
+        if answer is not None and state == STATE_RATE_CONFIRM:
+            return self._rate_decision(user_id, answer)
+        if answer is not None and state == STATE_EXPENSE_CONFIRM:
+            return self._expense_commit(user_id, answer)
+        if state == STATE_RATE_CONFIRM and not is_amount(raw):
+            return Reply("Курс ждёт ответа. Подойдут кнопки ниже или слово «да».",
+                         RATE_BUTTONS + ((MENU_BUTTON,),))
         if state == STATE_EXPENSE_CONFIRM and not is_amount(raw):
-            return Reply("Расход ждёт подтверждения. Подойдёт кнопка ниже.", EXPENSE_BUTTONS)
+            return Reply("Расход ждёт подтверждения. Подойдут кнопки ниже или слово «да».",
+                         EXPENSE_BUTTONS)
         if is_amount(raw):
             return self._expense_preview(user_id, raw)
+
         return Reply(
             f"Сообщение «{short(raw)}» не распознано. Нужна сумма, страна или команда.",
             MAIN_MENU,

@@ -124,3 +124,18 @@ def plural(count: int, one: str, few: str, many: str) -> str:
         return few
     return many
 
+
+YES_WORDS = frozenset({"да", "ага", "ок", "окей", "yes", "y", "подходит", "верно"})
+NO_WORDS = frozenset({"нет", "неа", "no", "n", "не подходит", "неверно"})
+
+
+def yes_no(text: str) -> bool | None:
+    """Прочитать ответ «да» или «нет», иначе None."""
+    key = " ".join((text or "").split()).casefold().strip(" .,!?")
+    if key in YES_WORDS:
+        return True
+    if key in NO_WORDS:
+        return False
+    return None
+
+
