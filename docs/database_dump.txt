@@ -1,13 +1,13 @@
-Снимок базы C:\Users\Public\Documents\ESTsoft\CreatorTemp\tmpmtsxfsd2\dialog_demo.db
+Снимок базы C:\Users\Public\Documents\ESTsoft\CreatorTemp\tmpsh4t4keo\dialog_demo.db
 
 [users] строк 2
-  user_id=700000001; home_country=Россия; home_currency=RUB; active_trip_id=1; state=IDLE; payload=None; created_at=2026-12-30 13:27:58
-  user_id=700000002; home_country=None; home_currency=None; active_trip_id=None; state=IDLE; payload=None; created_at=2026-12-30 13:27:58
+  user_id=700000001; home_country=Россия; home_currency=RUB; active_trip_id=1; state=IDLE; payload=None; created_at=2026-12-30 14:00:16
+  user_id=700000002; home_country=None; home_currency=None; active_trip_id=None; state=IDLE; payload=None; created_at=2026-12-30 14:00:19
 
 [trips] строк 2
-  id=1; user_id=700000001; title=Россия → Китай; from_country=Россия; from_currency=RUB; to_country=Китай; to_currency=CNY; rate=0.08333333333333333; rate_source=manual; balance_from=3162.1621621621625; balance_to=263.51351351351354; created_at=2026-12-30 13:27:58
-  id=2; user_id=700000001; title=Россия → Италия; from_country=Россия; from_currency=RUB; to_country=Италия; to_currency=EUR; rate=0.010526315789473684; rate_source=manual; balance_from=200000.0; balance_to=2105.2631578947367; created_at=2026-12-30 13:27:58
+  id=1; user_id=700000001; title=Россия → Китай; from_country=Россия; from_currency=RUB; to_country=Китай; to_currency=CNY; rate=0.08333333333333333; rate_source=manual; balance_from=3286.272; balance_to=273.856; created_at=2026-12-30 14:00:17
+  id=2; user_id=700000001; title=Россия → Италия; from_country=Россия; from_currency=RUB; to_country=Италия; to_currency=EUR; rate=0.010526315789473684; rate_source=manual; balance_from=200000.0; balance_to=2105.2631578947367; created_at=2026-12-30 14:00:19
 
 [expenses] строк 1
-  id=1; trip_id=1; amount_to=50.0; amount_from=637.9310344827586; rate=0.07837837837837838; note=расход в поездке; created_at=2026-12-30 13:27:58
+  id=1; trip_id=1; amount_to=50.0; amount_from=617.5584210266292; rate=0.080964; note=расход в поездке; created_at=2026-12-30 14:00:17
 

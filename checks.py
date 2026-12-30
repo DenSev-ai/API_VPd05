@@ -591,6 +591,29 @@ def check_api_empty_key() -> None:
     raise AssertionError("ожидалась ошибка ValueError")
 
 
+@check("клавиатура собирается из рядов кнопок")
+def check_keyboard() -> None:
+    from bot import build_markup
+    from bot_core import Reply
+
+    markup = build_markup(Reply("Главное меню.", MAIN_MENU))
+    assert markup is not None
+    assert len(markup.keyboard) == 3
+    assert markup.keyboard[0][0].callback_data == "menu:new"
+    assert build_markup(Reply("без кнопок")) is None
+
+
+@check("таймер активности считает секунды")
+def check_activity() -> None:
+    from bot import Activity
+
+    activity = Activity()
+    assert activity.idle_seconds() >= 0
+    activity.touch()
+    assert activity.idle_seconds() < 1
+
+
+
 @check("файлы проекта на месте")
 def check_files() -> None:
     required = [
